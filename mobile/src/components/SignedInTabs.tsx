@@ -5,7 +5,14 @@ import { useTheme } from '../lib/theme';
 
 const Tab = createBottomTabNavigator();
 
-export function SignedInTabs({ chat, quotes, account }: { chat: React.ReactNode; quotes: React.ReactNode; account: React.ReactNode }) {
+const ICONS: Record<string, string> = {
+  Chat: 'chatbubble-ellipses-outline',
+  Quotes: 'document-text-outline',
+  Visualise: 'color-palette-outline',
+  Account: 'person-outline',
+};
+
+export function SignedInTabs({ chat, quotes, visualiser, account }: { chat: React.ReactNode; quotes: React.ReactNode; visualiser: React.ReactNode; account: React.ReactNode }) {
   const theme = useTheme();
   return (
     <Tab.Navigator
@@ -16,12 +23,12 @@ export function SignedInTabs({ chat, quotes, account }: { chat: React.ReactNode;
         tabBarInactiveTintColor: theme.muted,
         tabBarStyle: { backgroundColor: theme.panel, borderTopColor: theme.line },
         tabBarIcon: ({ color, size }) => {
-          const name = route.name === 'Chat' ? 'chatbubble-ellipses-outline' : route.name === 'Quotes' ? 'document-text-outline' : 'person-outline';
-          return <Ionicons name={name as any} size={size} color={color} />;
+          return <Ionicons name={(ICONS[route.name] || 'ellipse-outline') as any} size={size} color={color} />;
         },
       })}>
       <Tab.Screen name="Chat">{() => chat}</Tab.Screen>
       <Tab.Screen name="Quotes">{() => quotes}</Tab.Screen>
+      <Tab.Screen name="Visualise">{() => visualiser}</Tab.Screen>
       <Tab.Screen name="Account">{() => account}</Tab.Screen>
     </Tab.Navigator>
   );

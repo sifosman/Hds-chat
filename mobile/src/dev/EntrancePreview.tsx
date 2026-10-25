@@ -34,6 +34,7 @@ export function EntrancePreview({ state, jostLoaded }: { state: string; jostLoad
           <SignedInTabs
             chat={<Chat preview={{ messages: CHAT_FIXTURE }} onAskTab={noop} />}
             quotes={<PreviewStub label="Quotes" />}
+            visualiser={<PreviewStub label="Visualise" />}
             account={<PreviewStub label="Account" />}
           />
         </NavigationContainer>

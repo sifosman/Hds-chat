@@ -23,6 +23,7 @@ import { Chat } from './src/screens/Chat';
 import { Invite } from './src/screens/Invite';
 import { Login } from './src/screens/Login';
 import { Quotes } from './src/screens/Quotes';
+import { Visualiser } from './src/screens/Visualiser';
 import { EntrancePreview } from './src/dev/EntrancePreview';
 
 void SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -167,6 +168,7 @@ function Shell() {
       <SignedInTabs
         chat={<Chat onAskTab={ask} />}
         quotes={<Quotes onAsk={ask} />}
+        visualiser={<Visualiser onSendDesign={ask} />}
         account={<Account me={me!} onLogout={logout} onAsk={ask} />}
       />
     </NavigationContainer></View>
